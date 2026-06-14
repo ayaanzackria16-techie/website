@@ -291,8 +291,6 @@ const App: React.FC = () => {
     doc.setFont("helvetica", "normal");
     const achievements = [
       "First Place — Regional Robotics Challenge 2024",
-      "National Science Fair Finalist",
-      "President, School Robotics Club (2023–Present)",
       "STEM Outreach Volunteer & FIRST Robotics Mentor"
     ];
     achievements.forEach(ach => {
