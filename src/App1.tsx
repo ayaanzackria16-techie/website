@@ -36,21 +36,21 @@ const COLORS = {
 const projects: Project[] = [
   {
     id: 1,
-    title: "Autonomous Line-Following Robot",
-    shortDesc: "A smart robot car that navigates complex tracks using infrared sensors and PID control algorithms.",
-    image: "/images/project1.jpg",
-    tech: ["Arduino", "IR Sensors", "PID Control", "C++"],
-    description: "Designed and built an autonomous robot capable of following complex paths with precision. Implemented PID control to maintain smooth movement and handle sharp turns while maintaining speed. The robot features multiple infrared sensors for accurate line detection and obstacle avoidance.",
-    challenge: "Developing a robust PID tuning system that could handle varying light conditions and track surfaces without losing the line.",
-    outcome: "Achieved 98% accuracy on competition tracks and won 2nd place at the State Level Robotics Competition 2024.",
-    github: "https://github.com/mohammedayaan/line-follower",
+    title: "AI powered smart Energy Grid",
+    shortDesc: "A working AI-powered web app that predicts energy consumption 24 hours ahead, with a live dashboard showing real vs predicted usage — trained on a real dataset.",
+    image: "/images/project11.jpg",
+    tech: ["Python","Core AI/ML","StreamLit","NumPy"],
+    description: "A working AI-powered web app that predicts energy consumption 24 hours ahead, with a live dashboard showing real vs predicted usage — trained on a real dataset.",
+    challenge: "Learning the fudamentals of AI/ML and data science and making use of the concepts learned to solve everyday problems",
+    outcome: "Achieved 98% accuracy on real-time datasets",
+    github: "https://github.com/mohammedayaan/ai-smart-grid",
   },
   {
     id: 2,
-    title: "Precision Robotic Arm",
-    shortDesc: "A 4-DOF robotic arm for accurate pick-and-place operations with computer vision integration.",
-    image: "/images/project2.jpg",
-    tech: ["Raspberry Pi", "OpenCV", "Servo Motors", "Python"],
+    title: "Self Balancing Robot",
+    shortDesc: "A fun project to learn PID control.",
+    image: "/images/project22.jpg",
+    tech: ["Arduino", "", "Servo Motors", "Python"],
     description: "Engineered a fully functional robotic arm with 4 degrees of freedom capable of precise object manipulation. Integrated OpenCV for real-time object detection and coordinate calculation, allowing the arm to identify and pick colored objects autonomously.",
     challenge: "Calibrating servo motors and vision system for millimeter-level accuracy across different object sizes and positions.",
     outcome: "Successfully demonstrated the arm picking and sorting 50+ objects in a row with less than 2% error rate during live demo.",
@@ -151,6 +151,7 @@ const App: React.FC = () => {
     }, 300);
   };
 
+  
   // Handle Contact Form Input
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -206,8 +207,12 @@ const App: React.FC = () => {
       setIsSubmitting(false);
     }
   };
-
-  // Download Resume Function - Generates and downloads a professional PDF
+// Download Resume Function - Opens the CV PDF file
+  const downloadResume = () => {
+    window.open('/ayaan-cv.pdf', '_blank');
+  };
+  
+ /*  // Download Resume Function - Generates and downloads a professional PDF
   const downloadResume = () => {
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
@@ -305,7 +310,7 @@ const App: React.FC = () => {
     
     // Save the PDF
     doc.save("Mohammed_Ayaan_Resume.pdf");
-  };
+  }; */
 
   // Circuit SVG Accent Component
   const CircuitAccent: React.FC<{ className?: string }> = ({ className = "" }) => (
@@ -364,7 +369,7 @@ const App: React.FC = () => {
                 <Download className="w-4 h-4" /> Resume
               </button>
               <a
-                href="https://github.com/mohammedayaan"
+                href="https://github.com/ayaanzackria16-techie"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-2.5 bg-[#1E2937] text-white rounded-full text-sm font-medium hover:bg-[#0F172A] transition-all active:scale-[0.985]"
@@ -434,7 +439,7 @@ const App: React.FC = () => {
             </h1>
             
             <p className="max-w-md text-2xl md:text-3xl text-[#1E2937] tracking-[-0.6px] mb-8 font-light">
-              12th Grade Student.<br />Passionate Robotics Engineer.
+              12th Grade Student.<br />Passionate Problem Solver.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -484,21 +489,24 @@ const App: React.FC = () => {
               <div className="uppercase text-xs tracking-[3px] text-[#00D4FF] font-medium mb-4">CHAPTER 01 — THE BEGINNING</div>
               <h2 className="text-6xl font-semibold tracking-[-2.2px] leading-none text-[#0F172A]">About Me</h2>
               <div className="mt-8 pr-2 text-[#475569] text-[15px] leading-relaxed">
-                I am a driven 12th-grade student with a deep passion for robotics, electronics, and intelligent systems. 
-                My fascination with building machines started when I assembled my first Arduino robot in 8th grade.
+                I am a driven 12th-grade student with a deep passion for AI,robotics, electronics, and jsut about everything technical. 
+                My fascination with technology started when I assembled my Arduino line following robot in 8th grade.I realized that the more I learnt,the more 
+                interested I became,in taking things a step further.
+                Welcome to my space where I share my humble attempts of learning new technologies.
+
               </div>
             </div>
           </div>
 
           <div className="md:col-span-7 space-y-10 text-[15px] leading-relaxed text-[#334155]">
             <p>
-              Over the past years, I've immersed myself in the world of robotics — from soldering my first PCB to building projects for fun. 
+              Over the past years, I've tried to learn and understand various technologies. 
               I believe  AI and engineering  have the power to transform industries and solve real-world problems. My goal is to pursue a degree in Electrical Engineering and Robotics.
             </p>
 
             <div>
               <div className="font-semibold text-[#0F172A] mb-4 flex items-center gap-2 tracking-tight">
-                <Cpu className="w-4 h-4 text-[#00D4FF]" /> MY PASSION FOR ROBOTICS
+                <Cpu className="w-4 h-4 text-[#00D4FF]" /> MY CURRENT INTERESTS
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
@@ -517,7 +525,7 @@ const App: React.FC = () => {
             <div className="pt-4">
               <div className="text-sm uppercase tracking-widest text-[#64748B] mb-4">TECHNICAL TOOLKIT</div>
               <div className="flex flex-wrap gap-2">
-                {["Arduino", "Raspberry Pi", "Python","ROS", "PID Control"].map((skill, idx) => (
+                {["Arduino", "Raspberry Pi", "Python","Machine Learing", "PID Control"].map((skill, idx) => (
                   <div key={idx} className="px-5 py-1.5 bg-[#1E2937] text-white text-xs tracking-wider font-medium rounded-full">
                     {skill}
                   </div>
@@ -706,7 +714,7 @@ const App: React.FC = () => {
                 </button>
                 
                 <div className="absolute bottom-0 left-0 right-0 p-9 md:p-12 text-white">
-                  <div className="uppercase tracking-[4px] text-xs text-[#00D4FF] mb-2">ROBOTICS PROJECT {selectedProject.id}</div>
+                  <div className="uppercase tracking-[4px] text-xs text-[#00D4FF] mb-2"> PROJECT {selectedProject.id}</div>
                   <h3 className="text-6xl md:text-[68px] font-semibold tracking-[-3.2px] leading-none mb-3 pr-8">{selectedProject.title}</h3>
                 </div>
               </div>
@@ -739,15 +747,15 @@ const App: React.FC = () => {
                     </div>
 
                     <div className="flex flex-col gap-3 pt-3 border-t border-[#E2E8F0]">
-                      <a 
-                        href={selectedProject.github} 
+                       <a 
+                        href="https://github.com/ayaanzackria16-techie" 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="flex items-center justify-between group px-6 py-[18px] border border-[#E2E8F0] hover:bg-[#F8FAFC] rounded-2xl text-sm font-medium transition-all"
                       >
                         VIEW SOURCE CODE <Github className="w-4 h-4 group-hover:text-[#00D4FF]" />
                       </a>
-                      {selectedProject.demo && (
+                      {/* {selectedProject.demo && (
                         <a 
                           href={selectedProject.demo} 
                           target="_blank" 
@@ -756,7 +764,7 @@ const App: React.FC = () => {
                         >
                           LIVE DEMO <ExternalLink className="w-4 h-4 group-hover:text-[#00D4FF]" />
                         </a>
-                      )}
+                      )} */}
                     </div>
                   </div>
                 </div>

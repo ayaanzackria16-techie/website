@@ -41,14 +41,14 @@ const COLORS = {
 const projects: Project[] = [
   {
     id: 1,
-    title: "Autonomous Line-Following Robot",
-    shortDesc: "A smart robot car that navigates complex tracks using infrared sensors and PID control algorithms.",
+    title: "AI powered smart Energy Grid",
+    shortDesc: "A working AI-powered web app that predicts energy consumption 24 hours ahead, with a live dashboard showing real vs predicted usage — trained on a real dataset.",
     image: "/images/project1.jpg",
-    tech: ["Arduino", "IR Sensors", "PID Control", "C++"],
-    description: "Designed and built an autonomous robot capable of following complex paths with precision. Implemented PID control to maintain smooth movement and handle sharp turns while maintaining speed. The robot features multiple infrared sensors for accurate line detection and obstacle avoidance.",
-    challenge: "Developing a robust PID tuning system that could handle varying light conditions and track surfaces without losing the line.",
-    outcome: "Achieved 98% accuracy on competition tracks and won 2nd place at the State Level Robotics Competition 2024.",
-    github: "https://github.com/mohammedayaan/line-follower",
+    tech: ["Python,Core AI/ML,StreamLit,NumPy"],
+    description: "A working AI-powered web app that predicts energy consumption 24 hours ahead, with a live dashboard showing real vs predicted usage — trained on a real dataset.",
+    challenge: "Learning the fudamentals of AI/ML and data science and making use of the concepts learned to solve everyday problems",
+    outcome: "Achieved 98% accuracy on real-time datasets",
+    github: "https://github.com/mohammedayaan/ai-smart-grid",
   },
   {
     id: 2,
